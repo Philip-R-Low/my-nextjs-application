@@ -1,7 +1,15 @@
+import 'dotenv/config';
 import { prisma } from './lib/prisma';
 import { Role, Condition } from '@prisma/client';
 import { hash } from 'bcrypt';
 import * as config from '../config/settings.development.json';
+
+const connectionString =
+  process.env.POSTGRES_PRISMA_URL || process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('Missing POSTGRES_PRISMA_URL or DATABASE_URL');
+}
 
 async function main() {
   console.log('Seeding the database');
